@@ -1,0 +1,16 @@
+{% extends "lostandfound/base.html" %}
+
+{% block content %}
+<p> Enter the Birth Certificate details(The entry number field is optional, but may be filled for customization):</p>
+
+<form action ="{% url 'lostandfound:birth_results' %}" method=POST enctype="multipart/form-data">
+    {% csrf_token %}
+    Enter the fast and last name as they appear in the birth certificate:<br/><br/>
+    First Name:<input type = 'search' placeholder="First Name" name = 'fname'/><br/><br/>
+    Last Name: <input type = 'search' placeholder="Last Name" name = 'lname'/><br/><br/>
+    Entry No:  <input type="search" name="entry_no" placeholder="Entry Number"><br/><br/>
+    <button type="submit">search</button>
+</form>
+
+
+{% endblock content %}

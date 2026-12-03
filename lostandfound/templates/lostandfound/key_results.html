@@ -1,0 +1,11 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+<p>Available Keys:</p><br/>
+{% for  key in keylist %}:
+	<img src="{{key.pic.url}}" width = 300 height= 300><br/>
+	{{key.description}}<br/>
+	{{key.location}}<br/></br>
+{% endfor %}
+
+
+{% endblock content %}

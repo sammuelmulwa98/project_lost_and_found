@@ -1,0 +1,30 @@
+{% extends "lostandfound/base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload a new diary</title>
+
+    {% load static %}
+        <link href="{% static '\css\myStyle.css' %}" type="text/css" rel="stylesheet">
+</head>
+<body>
+    <div class="new_Diary">
+        <h3> Enter diary information:</h3>
+
+<form action ="{% url 'lostandfound:dr_Id' %}" method='post' enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Done</button>
+</form>
+    </div>
+
+    <script type="text/JavaScript" lang="JavaScript" src="{% static '\javascript\script.js' %}"></script>
+</body>
+</html>
+
+{% endblock content %}

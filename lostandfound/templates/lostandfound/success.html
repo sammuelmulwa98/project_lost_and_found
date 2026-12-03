@@ -1,0 +1,26 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success page</title>
+
+    {% load static %}
+        <link href="{% static '\css\myStyle.css' %}" type="text/css" rel="stylesheet">
+</head>
+<body>
+    <div style="width: 300; height: 400px; background: grey; width: 100%;
+     align-items: center; justify-content: center; text-align: center;">
+        <p style="height: 30px; font-size: 30px; background: none;
+         color: white; position: relative; top: 50%;">Subscription successful!</p>
+    </div>
+  <script type="text/JavaScript" lang="JavaScript" src="{% static '\javascript\script.js' %}"></script>
+</body>
+</html>
+
+{% endblock content %}
+
+ 

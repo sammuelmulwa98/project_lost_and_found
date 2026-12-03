@@ -1,0 +1,90 @@
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  About Our Team</title>
+    {% load static%}
+    <link rel="stylesheet" href="{% static '\css\about.css' %}">
+</head>
+<body>
+    <div class="aboutWrapper">
+        <div class="about_bg"><img src="{% static '\images\sunset.jpg' %}" alt="sunset_image"></div>
+
+        <div class="aboutMainSection">
+            
+        <div class="header">
+      
+        <div>
+            <img src="{% static '\images\mlfi_logo1.png' %}"> 
+        </div> 
+        <h1>About Our Team</h1>
+        <div>
+             <img src="{% static '\images\msu_logo1.png' %}" alt="logo" >
+            <span><b><p style="font-size: 15px;"></p></b></span>
+
+        </div>
+        </div>
+    
+   
+      <div class="container">
+        
+        <div class="developer" id="developer1">
+            <img src="{% static '\images\Musa_prof1_2.jpg' %}" alt="Developer 1">
+            <h2>Sammuel Ndeto</h2>
+            <p>Front-End Developer</p>
+            <p>Email:samuhranks98@gmail.com</p>
+           
+            <div class="social-icons">
+                <a href="{https://twitter.com/samuel}" class="icon-twitter">
+                    <img id="s_Icons" src="{% static '\icons\twitter.png' %}" alt="twitter"></a>
+                <a href="https:facebook.com/in/samuel" class="icon-facebook">
+                    <img id="s_Icons" src="{% static '\icons\facebook.png' %}" alt="facebook"></a>
+                <a href="https://instagram.com/samuel" class="icon-instagram">
+                    <img id="s_Icons" src="{% static '\icons\instagram.png' %}" alt="instagram"></a>
+            </div>
+            </div>
+            
+        
+        <div class="developer" id="developer2">
+            <img src="{% static '\images\elijah.jpg' %}" alt="Developer 2">
+            <h2>Elijah Barasa</h2>
+            <p>Back-End Developer</p>
+            <p>Email: coderites@gmail.com</p>
+            <div class="social-icons">
+                <a href="https://twitter.com/luchu" class="icon-twitter">
+                    <img id="s_Icons" src="{% static '\icons\twitter.png' %}" alt="twitter"></a>
+                <a href="https://facebook.com/luchu" class="icon-facebook">
+                    <img id="s_Icons" src="{% static '\icons\facebook.png' %}" alt="facebook"></a>
+                <a href="https://instagram.com/luchu" class="icon-instagram">
+                    <img id="s_Icons" src="{% static '\icons\instagram.png' %}" alt="instagram"></a>
+            </div>
+        </div>
+        
+        <div class="developer" id="developer3">
+            <img src="{% static '\images\allan.jpg' %}" alt="Developer 3">
+            <h2>Allan Mwangi</h2>
+            <p>Full Stack Developer</p>
+            <p>Email: Mwangiallan357@gmail.com</p>
+            <div class="social-icons">
+                <a href="https://twitter.com/rash" class="icon-twitter">
+                    <img id="s_Icons" src="{% static '\icons\twitter.png' %}" alt="instagram">
+                </a>
+                <a href="https://facebook.com/mzebra" class="icon-facebook">
+                    <img id="s_Icons" src="{% static '\icons\facebook.png' %}" alt="instagram">
+                </a>
+                <a href="https://instagram.com/yb_rashid" class="icon-instagram">
+                    <img id="s_Icons" src="{% static '\icons\instagram.png' %}" alt="instagram">
+                </a>
+            </div>
+        </div>
+
+        <a id="returnHome" href="{% url 'lostandfound:index' %}"> Return to home page</a>
+    </div>
+        </div>
+    </div>     
+</body>
+</html>
+{% endblock content %}
+

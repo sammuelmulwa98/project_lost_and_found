@@ -1,0 +1,31 @@
+{% extends "lostandfound/base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search for a laptop</title>
+
+    {% load static %}
+    <link href="{% static '\css\myStyle.css' %}" type="text/css" rel="stylesheet">
+</head>
+<body>
+<div class="search_Laptop">
+<h3>Search for a Laptop</h3>   
+
+<form action ="{% url 'lostandfound:laptop_results' %}" method=POST enctype="multipart/form-data">
+    {% csrf_token %}
+    <p> Enter the type of the laptop:</p>
+    <input type = 'search' placeholder="Search for a laptop" name = 'name'/>
+    <button type="submit">search</button>
+</form>
+</div>
+
+<script type="text/JavaScript" lang="JavaScript" src="{% static '\javascript\script.js' %}"></script>
+</body>
+</html>
+
+{% endblock content %}

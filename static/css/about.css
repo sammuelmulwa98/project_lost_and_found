@@ -1,0 +1,141 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background:hsl(209, 85%, 46%);
+    background-image: url('sunset.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+.container {
+    width: 30%;
+    height: fit-content;
+    margin: auto;
+    overflow: hidden;
+}
+
+h1 {
+    width: 40%;
+    text-align: center;
+    margin: 20px 0;
+    user-select: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid black;
+}
+
+.developer {
+    height: fit-contents;
+    background: hsl(165, 78%, 49%);
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px hsl(240, 14%, 93%);
+
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.developer img {
+    width: 100px;
+    border-radius: 50%;
+    user-select: none;
+}
+
+.developer h2 {
+    margin: 10px 0 5px 0;
+    user-select: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+
+.header {
+    background-color: hsl(209, 89%, 56%);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+.header img {
+    height: 100px;
+    width: auto;
+    user-select: none;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  
+  .social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-size: cover;
+  }
+  
+   #s_Icons{
+    width: 40px;
+    height: 40px;
+   }
+
+.aboutWrapper{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.about_bg img{
+  width: 100%;
+  height: 1300px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.aboutMainSection{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+   
+}
+
+.container p{
+  font-weight: bold;
+}
+
+#returnHome{
+  padding-left: 30%;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  align-self: center;
+
+  transition: .2s ease;
+}
+
+#returnHome:hover{
+  color: red;
+  text-decoration: underline;
+}

@@ -1,0 +1,17 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+{% if FNAME %}
+    <p>Document found:</p>
+    {% for doc in birthcertificate %}
+        {% if doc.pic %}
+            <img src="{{doc.pic.url}}" width=300 height=300><br/>
+        {% endif %}
+        Entry No:{{doc.entry_no}}<br/>
+        Name:{{doc.fname}} {{doc.lname}}<br/>
+        Location:{{doc.location}} <br/>
+    {% endfor %}
+{% else %}
+    <p>Hey, your Birth Certificate is not found</p>
+{% endif %}
+
+{% endblock content %}

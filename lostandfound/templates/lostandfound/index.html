@@ -1,0 +1,371 @@
+{% extends "lostandfound/base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html>
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+        <title>Maseno Lost and Found Items System</title>
+         
+        {% load static %}
+        <link href="{% static '\css\myStyle.css' %}" type="text/css" rel="stylesheet">
+    </head>
+      
+    <body>
+        <div class="main">
+            <!--
+                <div class="systName"><h1>MASENO LOST AND FOUND ITEMS SYSTEM</h1></div>
+            <div class="navBar">
+                <div class="teamLogo">
+                    <img src="{% static '\images\mlfi_logo1.png' %}" alt="Team Logo">
+                </div>
+                <div class="searchPanel">
+                    <input type="search" name="" class="searchBar" placeholder="Search My Item">
+                    <a href="#"><button class="searchBtn" onclick="sayHello()">Search</button></a>
+                </div>
+                <div class="schLogo">
+                    <img src="{% static '\images\msu_logo1.png' %}" alt="School Logo">
+                </div>
+            </div>
+            -->
+
+            <div class="container">
+                <div class="horizontal-div">
+                    <div class="vertical-div1">
+
+                        <div class="vertical-div1-bg">
+                            <img src="{%static '\images\masenoVC.jpeg'%}" alt="MasenoVCTower image">
+                        </div>
+
+                        <div class="wrapperLeft">
+                            <div class="introText">
+                                <p>Maseno University, a prestigious institution of higher learning, 
+                                   faces a significant challenge related to the management of 
+                                   lost and found items on its campus. The university offers a wide range
+                                   of academic, recreational, and sports activities,
+                                   resulting in the frequent misplacement of personal belongings
+                                   by students, staff, and visitors.<br><br><span>A Solution at last!</span> </p>
+                            </div>
+
+                            <div class="wrapperServices">
+                                <h3>SERVICES</h3>
+                                <ul>
+                                    <li><a href="#"><button class="searchItemPopup" id="search_Item">SEARCH FOR LOST ITEM</button></a></li>
+                                    <li><a href="#"><button class="uploadItem" id="upload_Item">UPLOAD A FOUND ITEM</button></a></li>
+                                    <li><a href="#"><button class="giveFeedback" id="give_Feedback">GIVE FEEDBACK</button></a></li>
+                                    <li><a href="#"><button class="reportItem" id="report_Item">REPORT</button></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vertical-div2">
+
+                        <div class="vertical-div2-bg">
+                            <img src="{% static '\images\masenoPool.jpeg'%}" alt="Masenopool image">
+                        </div>
+
+                         <div class="wrapperGallery">
+                            <h3 class="galleryHead">MASENO LOST AND FOUND<br>ITEMS GALLERY</h3>
+                         <ul>
+                            <li><a href="#"><button class="homeBtn" id="galleryBtns">HOME</button></a></li>
+                            <li><a href="#"><button class="servicesBtn" id="galleryBtns">SERVICES</button></a></li>
+                            <li><a href="#"><button class="accountsBtn" id="galleryBtns">ACCOUNTS</button></a></li>
+                            <li><a href="#"><form id="aboutForm" action="{% url 'lostandfound:about' %}" method="get">
+                                <button type="submit" class="aboutBtn" id="galleryBtns">ABOUT</button>
+                            </form></a></li>
+                         </ul>
+                        </div>
+
+                    </div>
+                    <div class="vertical-div3">
+                        <div class="vertical-div3-bg">
+                            <img src="{%static '\images\masenoVarsity.jpeg'%}" alt="Varsity image">
+                        </div>
+                        <div class="wrapperRight">
+                            <div class="explaText">
+                                <p>This system basically assists you in tracing your lost item as well as 
+                                   in uploading any lost item you may have collected around the institution.
+                                   <br><br>It's highly recommended that you <a href="#" id="newUserLink">create an account</a> for an immediate
+                                   notification if your lost item is ever collected.
+                                   <br><br><span>A Solution at last!</span> </p>
+                            </div>
+
+                            <div class="wrapperAccounts">
+                                <h3>ACCOUNTS</h3>
+                                <ul>
+                                    <li><a href="{% url 'users:login' %}"><button class="popUpLogin" id="accountsBtns">LOGIN</button></a></li>
+                                    <li><a href="{% url 'users:register' %}"><button class="popUpRegister" id="accountsBtns">REGISTER</button></a></li>
+                                    <li><a href="{% url 'users:logout' %}"><button class="logoutUser" id="accountsBtns">LOGOUT</button></a></li>
+                                     
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wrapperLogin-Register">
+                <span id="iconClose" class="icon-close">
+                    <ion-icon name="close" id="closeIcon">x</ion-icon>
+                </span>
+
+                <div class="form-box login" id="loginPage">
+                    <h2>Login</h2>
+                    <form method="post" action="#" id="logLast">
+                        {% csrf_token %}
+                        <div class="input-box">
+                            <span class="icon">
+                                <ion-icon name="person" id="iIC"></ion-icon>
+                            </span>
+                            <input type="text" name="username" required><label>Username</label>
+                        </div>
+
+                        <div class="input-box">
+                            <span class="icon">
+                                <ion-icon name="lock-closed" id="iIC"></ion-icon>
+                            </span>
+                            <input type="password" name="password" required><label>Password</label>
+                        </div>
+
+                        <div class="remember-forgot">
+                            <label><input type="checkbox">Remember me</label>
+                            <a href="#" id="regLast">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" name="submit" class="btn">Login</button>
+
+                        <div class="login-register">
+                            <p>Don't have an account?
+                                <a href="#" class="register-link">Register</a>
+                            </p>
+                        </div>
+
+                        <input type="hidden" name = "next"
+                        value="{% url 'lostandfound:index' %}"/>
+                    </form>
+                </div>
+            
+                <div class="form-box register" id="registerPage">
+                    <h2>Registration</h2>
+                    <form action="#" id="regLast">
+                        <div class="input-box">
+                            <span class="icon">
+                                <ion-icon name="person" id="iIC"></ion-icon>
+                            </span>
+                            <input type="text" name="username" required><label>Username</label>
+                        </div>
+
+                        <div class="input-box">
+                            <span class="icon">
+                                <ion-icon name="mail" id="iIC"></ion-icon>
+                            </span>
+                            <input type="email" required><label>Email</label>
+                        </div>
+
+                        <div class="input-box">
+                            <span class="icon">
+                                <ion-icon name="lock-closed" id="iIC"></ion-icon>
+                            </span>
+                            <input type="password" name="password" required><label>Password</label>
+                        </div>
+
+                        <div class="remember-forgot">
+                            <label id="regLast"><input type="checkbox">I Accept the Terms & Conditions</label>
+                            <a href="#" id="regLast">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" name="submit" class="btn" onclick="registerSuccess()">Register</button>
+
+                        <div class="login-register" id="regLast">
+                            <p id="regLast">Already have an account?
+                                <a href="#" class="login-link" id="regLast">Login</a>
+                            </p>
+                        </div>
+
+                        <input type="hidden" name = "next"
+                        value="{% url 'lostandfound:index' %}"/>
+                    </form>
+                </div>
+                        
+            </div>
+
+        <!--
+             
+            <div class="devInfo">
+                <div class="userProfile">User<br>Logout<br>Section</div>
+                <div class="socialMediaHandles">
+                    <h3>Contact Us:</h3>
+                    <div class="icons">
+                        <a href="#" class="socialLinksW"><img src="{% static '\icons\whatsapp.png' %}" alt="whatsapp_icon"></a>
+                        <a href="#" class="socialLinksF"><img src="{% static '\icons\facebook.png' %}" alt="fb_icon"></a>
+                        <a href="#" class="socialLinksI"><img src="{% static '\icons\instagram.png' %}" alt="instagram_icon"></a>
+                        <a href="#" class="socialLinksY"><img src="{% static '\icons\twitter.png' %}" alt="twitter_icon"></a>
+                        <a href="#" class="socialLinksS"><img src="{% static '\icons\gmail.png' %}" alt="gmail_icon"></a>
+                    </div>
+                     
+                </div>
+                <div class="feedBack">Feedback<br>section</div>
+            </div>
+
+        -->
+
+            <div class="newUserWrapper">
+                <div class="newUserTick">
+                    <img src="{%static '\images\newUserTick.png' %}" alt="&checkmark;">
+                </div>
+                <div class="userDirect">
+                    <h2>Welcome!</h2>
+                    <p>Hello! To create an account,
+                       Navigate to <br><span>HOME > ACCOUNTS >
+                       REGISTER</span><br> and you'll be all set.
+                    </p>
+                </div>
+                <div class="newUserBtn">
+                    <button class="newUserGotit">GOT IT!</button>
+                </div>
+            </div>
+
+            <div class="listItemsUploadWrapper">
+                <div class="listItemsContent">
+                    <span id="closeItemsWrapper" class="close" onclick="closePopUp()">&times;</span>
+                    <h3 class="itemsHead">UPLOAD A FOUND ITEM</h3>
+                    <ul class="itemsList">
+                        <li><label for="personal_docs">Personal Documents</label></li>
+                        <li><select name="personalDocs" id="personal_docs">
+                            <option value="">Upload a document</option>
+                            <option value="{% url 'lostandfound:new_Id' %}"><a href="#">National ID Card</a></option>
+                            <option value="{% url 'lostandfound:stud_Id' %}"><a href="#">Student ID Card</a></option>
+                            <option value="{% url 'lostandfound:d_Id' %}"><a href="#">Bank Debit Card</a></option>
+                            <option value="{% url 'lostandfound:b_Id' %}"><a href="#">Birth Certificate</a></option>
+                            </select>
+                        </li>
+                        <li><label for="electronic_gadgets">Electronic Gadgets</label></li>
+                        <li><select name="electronicGadgets" id="electronic_gadgets">
+                            <option value="">Upload a gadget</option>
+                            <option value="{% url 'lostandfound:mobile' %}"><a href="#">Mobile Phone</a></option>
+                            <option value="{% url 'lostandfound:laptop' %}"><a href="#">Laptop</a></option>
+                            </select>
+                        </li>
+                        <li><label for="personal_items">Personal Items</label></li>
+                        <li><select name="personalItems" id="personal_items">
+                            <option value="">Upload an Item</option>
+                            <option value="{% url 'lostandfound:k_Id' %}"><a href="#">Keys</a></option>
+                            <option value="{% url 'lostandfound:eb_Id' %}"><a href="#">Exercise Book</a></option>
+                            <option value="{% url 'lostandfound:dr_Id' %}"><a href="#">Diary</a></option>
+                            </select>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <div class="listItemsSearchWrapper">
+                <div class="listItemsSearchContent">
+                    <span id="closeItemsSearchWrapper" class="close-search" onclick="closePopUp()">&times;</span>
+                    <h3 class="itemsSearchHead">SEARCH FOR LOST ITEM</h3>
+                    <ul class="itemsSearchList">
+                        <li><label for="personal_docs_search">Personal Documents</label></li>
+                        <li><select name="personalDocs" id="personal_docs_search">
+                            <option value=""><a href="#">Search a document</a></option>
+                            <option value="{% url 'lostandfound:search_NationalId' %}"><a href="#">National ID Card</a></option>
+                            <option value="{% url 'lostandfound:search_student_Id' %}"><a href="#">Student ID Card</a></option>
+                            <option value="{% url 'lostandfound:debit_search' %}"><a href="#">Bank Debit Card</a></option>
+                            <option value="{% url 'lostandfound:Birth_Cert' %}"><a href="#">Birth Certificate</a></option>
+                            </select>
+                        </li>
+                        <li><label for="electronic_gadgets_search">Electronic Gadgets</label></li>
+                        <li><select name="electronicGadgets" id="electronic_gadgets_search">
+                            <option value=""><a href="#">Search a gadget</a></option>
+                            <option value="{% url 'lostandfound:phone_search' %}"><a href="#">Mobile Phone</a></option>
+                            <option value="{% url 'lostandfound:laptop_search' %}"><a href="#">Laptop</a></option>
+                            </select>
+                        </li>
+                        <li><label for="personal_items_search">Personal Items</label></li>
+                        <li><select name="personalItems" id="personal_items_search">
+                            <option value=""><a href="#">Search an Item</a></option>
+                            <option value="{% url 'lostandfound:key_results' %}"><a href="#">Keys</a></option>
+                            <option value="{% url 'lostandfound:exbook_search' %}"><a href="#">Exercise Book</a></option>
+                            <option value="{% url 'lostandfound:diary_search' %}"><a href="#">Diary</a></option>
+                            </select>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+   
+            <div class="rateUsWrapper">
+                <div class="rateUs">
+                    <span id="closerateWrapper" class="close-rate">&times;</span>
+                    <form action="#" method="post">
+                        {% csrf_token %}
+                        <h3>Provide Feedback</h3>
+                        <label for="raterName">Your Name:</label>
+                        <input type="text" id="raterName" placeholder="Enter your name" required>
+                        <p>How was your experience?</p>
+                        <input type="textarea" id="raterComment" placeholder="Describe your experience">
+                        <div class="rating">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5"></label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4"></label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3"></label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2"></label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1"></label>
+                        </div>
+                         
+                        <button type="submit" class="rateBtn" onclick="thankRater()">Submit
+                        </button>
+                    </form>
+                </div>
+            </div>
+             
+            <div class="reportWrapper" id="report_Wrapper">
+                <form action="{% url 'lostandfound:report_page' %}" method="post">
+                    {% csrf_token %}
+                    <div class="reporterInfo">
+                        <span id="closereportWrapper" class="close-report">&times;</span>
+                        <h3>REPORT MY LOST ITEM</h3>
+                        <label for="reporter_Name">Full Name</label>
+                        <input type="text" id="reporter_Name" placeholder="Name in official documents" required>
+                        <label for="reporter_adm">Admission Number</label>
+                        <input type="text" id="reporter_adm" placeholder="XYZ/00000/000">
+                        <label for="reporter_no">Phone Number</label>
+                        <input type="text" id="reporter_no" placeholder="Enter a valid phone number" required>
+                        <label for="reporter_email">Email</label>
+                        <input type="email" id="reporter_email" placeholder="Email address for notification" required>
+                    </div>
+                    <!--
+                        <div class="reporterItems">
+                        <h4>Reporting the loss of:</h4>
+                        <label for="phone"><input type="checkbox" name="phone_check" id="phone">Mobile Phone</label>
+                        <label for="laptop"><input type="checkbox" name="laptop_check" id="laptop">Laptop</label>
+                        <label for="stud_Id"><input type="checkbox" name="stud_Id_check" id="stud_Id">Student ID Card</label>
+                        <label for="nat_Id"><input type="checkbox" name="nat_Id_check" id="nat_Id">National ID Card</label>
+                        <label for="bank_debit"><input type="checkbox" name="bank_debit_check" id="bank_debit">Bank Debit Card</label>
+                        <label for="birth_cert"><input type="checkbox" name="birth_cert_check" id="birth_cert">Birth Certificate</label>
+                        <label for="_keys"><input type="checkbox" name="_keys_check" id="_keys">Keys</label>
+                        <label for="book_diary"><input type="checkbox" name="book_diary_check" id="book_diary">Book / Diary</label>
+                    </div>
+                    -->
+                    <div class="reporterOthers">
+                        <label for="reportOther">Other Item not on the list:</label>
+                        <input type="textarea" id="reportOther" placeholder="Clearly describe your Item">
+                    </div>
+                    <div class="reporterBtn">
+                        <button class="reportBtn" type="submit">SUBMIT REPORT</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/JavaScript" lang="JavaScript" src="{% static '\javascript\script.js' %}"></script>       
+    </body>
+</html>
+{% endblock content %}

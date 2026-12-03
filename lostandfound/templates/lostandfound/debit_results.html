@@ -1,0 +1,14 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+{% if NAME %}
+    <p>Card found:</p>
+    {% for doc in debs %}
+        Bank Name:{{doc.bank_name}}<br/>
+        Name:{{doc.card_holder}}<br/>
+        Location:{{doc.location}} 
+    {% endfor %}
+{% else %}
+    <p>Card not found</p>
+{% endif %}
+
+{% endblock content %}

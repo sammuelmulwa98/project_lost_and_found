@@ -1,0 +1,25 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+
+<p> Maseno lost and found</p>
+<a href="{% url 'lostandfound:new_Id' %}">Add a new National Id</a><br>
+<a href="{% url 'lostandfound:stud_Id' %}">Add a new Student Id</a><br>
+<a href="{% url 'lostandfound:b_Id' %}">Add a new Birth Certificate</a><br>
+<a href="{% url 'lostandfound:k_Id' %}">Add a new key information</a><br>
+<a href="{% url 'lostandfound:mobile' %}">Add information for a  mobile phone</a><br>
+<a href="{% url 'lostandfound:laptop' %}">Add information for a laptop</a><br>
+<a href="{% url 'lostandfound:d_Id' %}">Add information on a new debit card</a><br>
+<a href="{% url 'lostandfound:eb_Id' %}">Add information on a new Exercise Book</a><br>
+<a href="{% url 'lostandfound:dr_Id' %}">Add information on a new diary</a><br>
+
+
+<a href="{% url 'lostandfound:search_NationalId' %}">Search for a National Id</a><br>
+<a href="{% url 'lostandfound:search_student_Id' %}">Search for a Student Id</a><br>
+<a href="{% url 'lostandfound:Birth_Cert' %}">Search for a Birth Certificate</a><br>
+<a href="{% url 'lostandfound:phone_search' %}">Search for a phone</a><br>
+<a href="{% url 'lostandfound:laptop_search' %}">Search for a laptop</a><br>
+<a href="{% url 'lostandfound:debit_search' %}">Search for a Debit Card</a><br>
+<a href="{% url 'lostandfound:exbook_search' %}">Search for an exercise book</a><br>
+<a href="{% url 'lostandfound:diary_search' %}">Search for a diary</a><br>
+
+{% endblock content %}

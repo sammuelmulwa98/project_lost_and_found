@@ -1,0 +1,18 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+{% if NAME %}
+    <p>Diary found:</p>
+    {% for doc in di %}
+        {% if doc.pic %}
+            <img src="{{doc.pic.url}}" width=300 height=300><br/>
+        {% endif %}
+        {% if doc.name %}
+            Name:{{doc.name}}<br/>
+        {% endif %}
+        Location:{{doc.location}} 
+    {% endfor %}
+{% else %}
+    <p>Diary not found</p>
+{% endif %}
+
+{% endblock content %}

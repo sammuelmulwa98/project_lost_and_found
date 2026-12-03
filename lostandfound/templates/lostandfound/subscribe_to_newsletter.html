@@ -1,0 +1,31 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subcribe to Newsletter</title>
+
+    {% load static %}
+        <link href="{% static '\css\myStyle.css' %}" type="text/css" rel="stylesheet">
+</head>
+<body>
+    <div class="newsLetter">
+        <h3>NEWSLETTER</h3>
+        <p>Sign up here to receive promotions and <br>seasonal news
+          for Seal Universal Developers!
+        </p>
+        <form action="{% url 'lostandfound:subscribe_to_newsletter' %}" method="post" id="newsForm" class="news_Form">
+          {% csrf_token %}
+           <label for="newsMail">Your Email Address:<span>*</span></label><br><br>
+          <input type="email" id="newsMail" name="newsMail" placeholder="Enter email address" required><br>
+          <button id="newsBtn" type="submit" class="news_Btn">Subscribe</button>
+        </form>
+      </div>
+    
+    <script type="text/JavaScript" lang="JavaScript" src="{% static '\javascript\script.js' %}"></script>
+</body>
+</html>
+{% endblock content%}

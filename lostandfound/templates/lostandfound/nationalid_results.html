@@ -1,0 +1,17 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+{% if IDNO %}
+    <p>Document found:</p>
+    {% for doc in nationalid %}
+        {% if doc.pic %}
+            <img src="{{doc.pic.url}}" width=300 height=300><br/>
+        {% endif %}
+        Id no:{{doc.idno}}</br>
+        Name:{{doc.fname}} {{doc.lname}}<br/>
+        Location:{{doc.location}} 
+    {% endfor %}
+{% else %}
+    <p>Document Not Found</p>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,159 @@
+ 
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <title>Maseno Lost and Found Items System</title>
+         
+        {% load static %}
+        <link href="{% static '\css\myStyle.css' %}" type="text/css" rel="stylesheet">
+
+        <script>
+            $(document).ready(function(){
+                $('#newsForm').submit(function(event){
+                    event.preventDefault(); //prevent default form submission
+                    var email = $('#newsMail').val(); //Get the email input value
+                    $.ajax({
+                        type: 'POST',
+                        url: "{% url 'lostandfound:news_letter_user'%}",
+                        data: {'email':email, csrfmiddlewaretoken: '{{ csrf_token }}'},
+                        success: function(response){
+                            if (response.success) {
+                                window.location.href = '{% url "lostandfound:success" %}'; //Show success message
+                            }else{
+                                alert('Subscription failed. Please try again.'); //Show failure message
+                            }
+                        }
+                    });
+                });
+            });
+        </script>
+    </head>
+  
+    <body>
+        <div class="main">
+            <div class="systName"><h1>MASENO LOST AND FOUND ITEMS SYSTEM</h1></div>
+            <div class="navBar">
+                <div class="teamLogo">
+                    <img src="{% static '\images\mlfi_logo1.png' %}" alt="Team Logo">
+                </div>
+                <!-- Div for the logged in user display and useful links-->
+                <div class="user_and_links">
+                    <div class="activeUser">
+                        <img src="{% static '\images\user_avatar.png' %}" alt="user_avatar" class="userAvatar">
+                        {% if messages %}
+                        {% for message in messages %}<br>
+                        {{message}}
+                        {% endfor %}
+                        {% endif %}
+                        {% if user.is_authenticated %}<br>
+                        Hello , @<span>{{user.username}}.</span>
+                        <a href="{% url 'users:logout' %}">Log out</a>
+                        {% else %}
+                        <a href="{% url 'users:register' %}">Register</a>
+                        <a href="{% url 'users:login' %}">Log in</a>
+                        {% endif %}
+                    </div>
+                    <div class="useful_Links">
+                        <ul>
+                            <li><a href="https://elearning.maseno.ac.ke/"><img id="uLI" 
+                            src="{% static '\images\elearning.jpg' %}" alt="elearning"><br>
+                            <button>E-learning</button></a></li>
+                            <li><a href="https://student.maseno.ac.ke/"><img id="uLI" 
+                            src="{% static '\images\stud_portal.png' %}" alt="stud_portal"><br>
+                            <button>Student Portal</button></a></li>
+                            <li><a href="https://www.maseno.ac.ke/"><img id="uLI" 
+                            src="{% static '\images\uni_portal.jpg' %}" alt="portal"><br>
+                            <button>University Portal</button></a></li>
+                            <li><a href="https://www.maseno.ac.ke/notice-board"><img id="uLI"
+                            src="{% static '\images\announces.ico' %}" alt="announce"><br>
+                            <button>Announcements</button></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- // End of user display-->
+                <div class="schLogo">
+                    <img src="{% static '\images\msu_logo1.png' %}" alt="School Logo">
+                </div>
+            </div>
+ 
+            <!-- New Content goes in here--> 
+            {% block content%}
+            
+            {% endblock content%}
+            <div class="devInfo">
+                <!-- <div class="userProfile">User<br>Logout<br>Section</div> -->
+                <div class="socialMediaHandles">
+                    <h3>Social Media Handles:</h3>
+                    <div class="icons">
+                        <a href="https://chat.whatsapp.com/HrRXXAR1d5cFy32BbqK5Ai" class="socialLinksW">
+                        <img src="{% static '\icons\whatsapp.png' %}" alt="whatsapp_icon"></a>
+                        <a href="https://facebook.com/groups/1609723933097676/" class="socialLinksF">
+                        <img src="{% static '\icons\facebook.png' %}" alt="fb_icon"></a>
+                        <a href="https://www.instagram.com/se_sammy_90?igsh=MXNiMDZodWNwODhobA==" class="socialLinksI">
+                        <img src="{% static '\icons\instagram.png' %}" alt="instagram_icon"></a>
+                        <a href="https://twitter.com/Sammy_sir_me?t=mFqfosCfrrTUbC6KlsE__w&s=08" class="socialLinksY">
+                        <img src="{% static '\icons\twitter.png' %}" alt="twitter_icon"></a>
+                        <a href="mailto:samuhranks98@gmail.com" class="socialLinksS">
+                        <img src="{% static '\icons\gmail.png' %}" alt="gmail_icon"></a>
+                    </div>
+                     
+                </div>
+                
+                <!-- <div class="feedBack">Feedback<br>section</div> -->
+
+            </div>
+
+            <div class="lowerSection">
+                <div class="thisHotel">
+                 <img src="{% static '\images\mlfi_logo1.png' %}" alt="Mlfi_logo">
+                 <p>Hope you enjoyed <span>MLFI System</span> and found it useful.<br> 
+                    It was designed and implemented by a team of<br> three third year students<br>
+                    from the <span>School of Computing & Informatics</span>,<br> Maseno University.</p>
+                </div>
+   
+               <div class="contactUs">
+                  <div class="contacts">
+                    <h3>CONTACT US</h3>
+                    <img id="cUPic" src="{% static '\icons\location.png' %}" alt="location_icon" class="contactIcons">
+                    <p>SEAL UNIVERSAL DEVELOPERS MAIN OFFICE,<br> 14 Riverside Drive, Westlands. Nairobi,Kenya.</p>
+                    <img id="cUPic" src="{% static '\icons\phone.png' %}" alt="phone_icon" class="contactIcons">
+                    <p>+254 792529849 || +254 750801849</p>
+                    <img id="cUPic" src="{% static '\icons\mail.png' %}" alt="mail_icon" class="contactIcons">
+                    <p>enquiries@sealuniversaldevelopers.com</p>
+                  </div>
+               </div>
+   
+               <div class="newsLetter">
+                 <h3>NEWSLETTER</h3>
+                 <p>Sign up here to receive promotions and <br>seasonal news
+                   for Seal Universal Developers!
+                 </p>
+                 <form action="{% url 'lostandfound:news_letter_user' %}" method="post" id="newsForm" class="news_Form">
+                    {% csrf_token %}
+                    <label for="newsMail">Your Email Address:<span>*</span></label><br><br>
+                   <input type="email" id="newsMail" name="newsMail" placeholder="Enter email address" required><br>
+                   <button id="newsBtn" type="submit" class="news_Btn">Subscribe</button>
+                 </form>
+               </div>
+           </div>
+
+           <div class="copyRight">
+            <p>&copy; 2024 Maseno Lost and Found Items System. All Rights Reserved. <a id="cRA" href="#">
+                Terms & Conditions.
+              </a>
+            </p>
+           </div>
+               
+        </div>
+        
+        <script type="text/JavaScript" lang="JavaScript" src="{% static '\javascript\script.js' %}"></script>
+    </body>
+</html>
+ 

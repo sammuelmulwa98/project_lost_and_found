@@ -1,0 +1,17 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+{% if ADMNO %}
+    <p>Document found:</p>
+    <p>Admission Number:{{ADMNO}}</p>
+    {% for doc in studentid %}
+        {% if doc.pic %}
+            <img src="{{doc.pic.url}}" width=300 height=300><br/>
+        {% endif %}
+        Name:{{doc.fname}} {{doc.lname}}<br/>
+        Location:{{doc.location}} 
+    {% endfor %}
+{% else %}
+    <p>Document not found</p>
+{% endif %}
+
+{% endblock content %}

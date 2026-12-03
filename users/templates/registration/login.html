@@ -1,0 +1,50 @@
+{% extends "lostandfound/base.html" %}
+
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login page</title>
+
+    {% load static %}
+        <link href="{% static '\css\myStyle.css' %}" type="text/css" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapperLogin-Register-Luchu">
+        <div class="form-box login" id="loginPage">
+            <h2>Login</h2>
+            <form method="post" action="#" id="logLast">
+                {% csrf_token %}
+                <div class="input-box">
+                    <span class="icon">
+                        <ion-icon name="person" id="iIC"></ion-icon>
+                    </span>
+                    <input type="text" name="username" required><label>Username</label>
+                </div>
+
+                <div class="input-box">
+                    <span class="icon">
+                        <ion-icon name="lock-closed" id="iIC"></ion-icon>
+                    </span>
+                    <input type="password" name="password" required><label>Password</label>
+                </div>
+
+                <div class="remember-forgot">
+                    <label><input type="checkbox">Remember me</label>
+                    <a href="#" id="regLast">Forgot Password?</a>
+                </div>
+
+                <button type="submit" name="submit" class="btn" id="log_Btn_1">Login</button>
+ 
+                <input type="hidden" name = "next"
+                value="{% url 'lostandfound:index' %}"/>
+            </form>
+        </div>                
+    </div>
+    
+    <script type="text/JavaScript" lang="JavaScript" src="{% static '\javascript\script.js' %}"></script>    
+</body>
+</html>
+{% endblock content %}

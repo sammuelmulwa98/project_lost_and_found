@@ -1,0 +1,21 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+{% if NAME %}
+    <p>Book found:</p>
+    {% for doc in exs %}
+        {% if doc.pic %}
+            <img src="{{doc.pic.url}}" width=300 height=300><br/>
+        {% endif %}
+        {% if doc.admno %}
+            Admission Number:{{doc.admno}}<br/>
+        {% endif %}
+        {% if doc.name %}
+            Name:{{doc.name}}<br/>
+        {% endif %}
+        Location:{{doc.location}} 
+    {% endfor %}
+{% else %}
+    <p>Book not found</p>
+{% endif %}
+
+{% endblock content %}

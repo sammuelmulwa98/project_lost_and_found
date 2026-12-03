@@ -1,0 +1,16 @@
+{% extends "lostandfound/base.html" %}
+{% block content %}
+{% if NAME %}
+    <p>Gadget found:</p>
+    {% for doc in laps %}
+        {% if doc.pic %}
+            <img src="{{doc.pic.url}}" width=300 height=300><br/>
+        {% endif %}
+        Name:{{doc.name}}<br/>
+        Location:{{doc.location}} 
+    {% endfor %}
+{% else %}
+    <p>Gadget not found</p>
+{% endif %}
+
+{% endblock content %}
